@@ -1,176 +1,28 @@
 <!DOCTYPE html>
-<!-- VYNTRA Salud · © 2026 VYNTRA Intelligent Systems (Chihuahua, México). Todos los derechos reservados. -->
-<html lang="es">
+<!-- VYNTRA Salud · © 2026 VYNTRA Intelligent Systems (Chihuahua, México). Todos los derechos reservados. Prohibida su copia, modificación, distribución o uso sin autorización por escrito de VYNTRA. -->
+<html lang="es" data-modo="orto">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0D1F40">
-<title>Recuperación y citas · VYNTRA Salud</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VYNTRA Salud">
+<meta name="robots" content="noindex, nofollow">
+<title>VYNTRA Salud · Ortopedia</title>
 <meta property="og:title" content="Recuperación y citas en un solo link">
 <meta property="og:description" content="Demostración para ortopedia: lo que ve su paciente y lo que ve su equipo.">
-<style>
-:root{--marina:#0D1F40;--cob:#2563EB;--suave:#6BA8F5;--arena:#F1EFE8;--txt:#111;--gris:#555f70;--lin:rgba(37,99,235,.18);--ok:#15803d;--okf:#e3f6e9;--am:#92500a;--amf:#fdf1d3;--ro:#b91c1c;--rof:#fde8e8}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--arena);color:var(--txt);font:16px/1.5 Inter,"Segoe UI",Helvetica,Arial,sans-serif}
-h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
-h2{font-size:21px;color:var(--marina);margin-bottom:6px}
-p{margin:0 0 10px}.g{color:var(--gris);font-size:15px}
-.w{max-width:620px;margin:0 auto;padding:0 18px}
-.top{background:var(--marina);color:#fff;padding:20px 0 16px}
-.top small{color:var(--suave);font-weight:700;letter-spacing:.06em;font-size:12px}
-.top h1{font-size:24px;margin:6px 0}.top p{color:#c9d5e8;margin:0;font-size:15px}
-nav{position:sticky;top:0;z-index:5;background:var(--marina);border-top:1px solid rgba(255,255,255,.12)}
-nav .w{display:flex}
-nav button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:#b9c6dc;font:600 15px/1.25 Inter,"Segoe UI",Helvetica,Arial,sans-serif;padding:13px 4px;cursor:pointer}
-nav button.on{color:#fff;border-color:var(--suave)}
-section{padding:22px 0;border-top:1px solid var(--lin)}section.b{background:#fff}section.m{background:var(--marina);color:#fff;border:0}
-section.m h2{color:#fff}section.m .g{color:#c9d5e8}
-.btn{display:block;width:100%;min-height:48px;border:0;border-radius:10px;background:var(--cob);color:#fff;font:600 16px/1.25 Inter,"Segoe UI",Helvetica,Arial,sans-serif;padding:12px 14px;cursor:pointer;margin-top:8px}
-.btn.s{background:#fff;color:var(--cob);border:1.5px solid var(--cob)}.btn.r{background:var(--ro)}
-.btn.c{width:auto;min-height:44px;display:inline-block;padding:9px 14px;font-size:15px;margin:6px 0 0}
-.fila{display:flex;gap:8px}.fila .btn{flex:1}
-button:focus-visible{outline:3px solid var(--suave);outline-offset:2px}
-.it{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--lin);padding:13px 0;font:inherit;cursor:pointer;color:inherit;align-items:flex-start}
-.it i{flex:none;width:26px;height:26px;border:2px solid var(--cob);border-radius:7px;font:700 16px/22px sans-serif;text-align:center;color:transparent}
-.it.on i{background:var(--ok);border-color:var(--ok);color:#fff}
-.it b,.it span{display:block}.it span span{color:var(--gris);font-size:14.5px}
-.esc{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}
-.esc button{min-height:46px;border:1px solid var(--lin);background:#fff;border-radius:7px;font:600 15px/1.25 Inter,"Segoe UI",Helvetica,Arial,sans-serif;padding:0;cursor:pointer;color:inherit}
-.esc button.on{background:var(--cob);color:#fff}
-.av{padding:13px 15px;border-left:4px solid;margin-top:12px;font-size:15px}.av p:last-child{margin:0}
-.av.ok{background:var(--okf);border-color:var(--ok)}.av.am{background:var(--amf);border-color:#d08a1a}.av.ro{background:var(--rof);border-color:var(--ro)}
-.ren{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--lin)}
-.ren>div{flex:1;min-width:0}.ren .h{flex:none;width:50px;font-weight:600;font-size:14.5px;padding-top:1px}
-.ren span{display:block;color:var(--gris);font-size:14.5px}
-.ch{flex:none;font-size:13px;font-weight:700;padding:3px 8px;border-radius:5px}
-.ch.ok{background:var(--okf);color:var(--ok)}.ch.am{background:var(--amf);color:var(--am)}.ch.ro{background:var(--rof);color:var(--ro)}
-.num{display:flex;margin:10px 0 14px}.num div{flex:1}.num b{display:block;font:700 28px Georgia,serif;color:var(--marina)}.num span{font-size:14px;color:var(--gris)}
-.msg{background:#e7ffdb;border-radius:10px;padding:10px 13px;margin:4px 0 16px;font-size:15px}
-.cuando{font-weight:700;color:var(--marina);font-size:15px}
-footer{background:var(--marina);color:#c9d5e8;font-size:13.5px;padding:22px 0 34px}footer b{color:#fff}footer a{color:var(--suave)}
-#ti{position:fixed;left:16px;right:16px;bottom:18px;max-width:560px;margin:auto;background:#111;color:#fff;border-radius:10px;padding:13px 16px;font-size:15px;z-index:9}
-</style>
+<link rel="icon" href="icons/marca.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="top"><div class="w"><small>DEMOSTRACIÓN · ORTOPEDIA</small><h1>Recuperación y citas en un solo link</h1><p>Toque los botones: lo que hace el paciente aparece con su equipo. Ejemplo: reemplazo de rodilla, datos inventados.</p></div></header>
-<nav><div class="w"><button data-t="p">Paciente</button><button data-t="e">Su equipo</button><button data-t="m">Mensajes</button></div></nav>
+<header id="barra"></header>
 <main id="app"></main>
-<footer><div class="w">
-<p><b>Las indicaciones son de ejemplo.</b> En su consultorio, cada cuidado y cada signo de alarma lo escribe y lo aprueba el doctor. El sistema no diagnostica, no da consejos médicos y no sustituye a urgencias.</p>
-<p>Esta página no envía mensajes, no hace llamadas y no guarda datos de pacientes. Si usted tiene un síntoma de verdad, llame a su médico o al 911.</p>
-<p>Ejemplo preparado con guías públicas de la <a href="https://www.orthoinfo.org/en/treatment/total-knee-replacement">Academia Americana de Cirujanos Ortopédicos</a> y <a href="https://medlineplus.gov/spanish/ency/patientinstructions/000170.htm">MedlinePlus</a>.</p>
-<p>Muestra de evaluación. El diseño, el código y la idea son propiedad de VYNTRA Intelligent Systems. © 2026. <button class="btn s c" data-a="reset">Empezar de nuevo</button></p>
-</div></footer>
-<div id="ti" role="status" hidden></div>
-<script>
-(function(){
-'use strict';
-var DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-function habil(n){var d=new Date();while(n>0){d.setDate(d.getDate()+1);if(d.getDay()!==0)n--;}return d;}
-function f(d){return DIA[d.getDay()]+' '+d.getDate()+' de '+MES[d.getMonth()];}
-var CITA=habil(1),OTRAS=[f(habil(2))+', 10:00 am',f(habil(2))+', 5:30 pm',f(habil(3))+', 11:30 am'];
-// Nada sale del teléfono ni se guarda: al recargar, empieza de nuevo.
-var S,tab='p';
-function nuevo(){S={cita:'pend',nueva:'',ver:'',hechos:{},dolor:null,senal:null,atendida:false,avisados:false,hueco:'libre',alta:false};}
-nuevo();
-var CUID=[['med','Medicinas como dice su receta','Su próxima toma: 2:00 pm'],['eje','Ejercicios de su terapeuta','Los que le enseñaron, sin forzar'],['cam','Caminatas cortas con andadera','No se quede sentado más de 45 minutos'],['hie','Hielo antes y después del ejercicio','30 minutos, con una toalla de por medio'],['alm','Almohada debajo del talón','Nunca debajo de la rodilla'],['her','Herida limpia y seca','No cambie el vendaje si el doctor no se lo indicó']];
-var SEN=[['Me cuesta respirar o me duele el pecho','u','Llame al 911 o vaya a urgencias ahora mismo. No espere a que le contesten del consultorio.'],
-['La herida sangra y no para','l','Presione con una gasa limpia y llame al consultorio ahora. Si no se detiene o no le contestan, vaya a urgencias.'],
-['Tengo hinchada o adolorida la pantorrilla','l','Llame al consultorio ahora. Si no le contestan, vaya a urgencias. No le dé masaje.'],
-['El pie está frío, oscuro o no lo siento','l','Llame al consultorio ahora. Si no le contestan, vaya a urgencias.'],
-['Tengo fiebre de 38 °C o más, o escalofríos','l','Llame al consultorio ahora. Si no le contestan, vaya a urgencias.'],
-['La herida está más roja, hinchada o le sale líquido','l','Llame al consultorio ahora y no se ponga nada en la herida. Si no le contestan, vaya a urgencias.'],
-['El dolor no se quita con la medicina','l','Llame al consultorio. No tome más de lo que dice su receta.'],
-['Solo tengo un moretón cerca de la herida','n','Un moretón cerca de la herida puede ser normal. Si crece, le preocupa o aparece otra molestia, llame al consultorio.']];
-function hechos(){return CUID.filter(function(c){return S.hechos[c[0]];}).length;}
-function alerta(){var a=[];if(S.senal!==null&&SEN[S.senal][1]!=='n')a.push(SEN[S.senal][0]);if(S.dolor!==null&&S.dolor>=7)a.push('Dolor '+S.dolor+' de 10');return a;}
-function estadoCita(){return {pend:['am','Sin contestar'],si:['ok','Confirmada'],cambio:['ok','Cambió de día'],no:['ro','Canceló']}[S.cita];}
-
-function paciente(){
- var h='<section class="m"><div class="w"><h2>Hola, María. Hoy es su día 6</h2><p class="g" style="margin:0">después de su cirugía de rodilla. Va '+hechos()+' de '+CUID.length+' cuidados de hoy.</p></div></section>';
- h+='<section class="b"><div class="w"><h2>Su próxima cita</h2>';
- if(S.cita==='pend'){
-  h+='<p><b>'+f(CITA)+', 10:30 am</b><br><span class="g">Control después de la cirugía. Traiga sus radiografías.</span></p>';
-  if(S.ver==='cambio')h+='<p>¿Cuál le queda mejor?</p>'+OTRAS.map(function(o,i){return '<button class="btn s" data-a="mover" data-x="'+i+'">'+o+'</button>';}).join('')+'<button class="btn s" data-a="volver">Regresar</button>';
-  else h+='<button class="btn" data-a="si">Sí voy</button><div class="fila"><button class="btn s" data-a="cambio">Cambiar día</button><button class="btn s" data-a="no">No puedo ir</button></div>';
- }else if(S.cita==='no')h+='<div class="av am"><p><b>Cancelamos su cita.</b> El control es importante para su recuperación: el consultorio le va a llamar para darle otro día.</p></div>';
- else h+='<div class="av ok"><p><b>Listo, la esperamos el '+(S.cita==='si'?f(CITA)+', 10:30 am':S.nueva)+'.</b> Traiga sus radiografías.</p></div>';
- h+='</div></section>';
- h+='<section><div class="w"><h2>¿Algo no va bien?</h2><p class="g">Toque lo que siente y vea qué le indicó su doctor.</p>';
- if(S.ver==='senal')h+=SEN.map(function(s,i){return '<button class="it" data-a="senal" data-x="'+i+'"><span><b>'+s[0]+'</b></span></button>';}).join('')+'<button class="btn s" data-a="volver">Regresar</button>';
- else if(S.senal!==null){var s=SEN[S.senal];
-  h+='<div class="av '+(s[1]==='n'?'ok':'ro')+'"><p><b>'+s[0]+'</b></p><p>'+s[2]+'</p></div>';
-  if(s[1]==='u')h+='<button class="btn r" data-a="llamar" data-x="911">Llamar al 911</button>';
-  else h+='<button class="btn '+(s[1]==='l'?'r':'s')+'" data-a="llamar" data-x="el consultorio">Llamar al consultorio</button>';
-  if(s[1]!=='n')h+='<p class="g" style="margin-top:10px">También le avisamos a su equipo. Aun así, no espere a que le llamen.</p>';
-  h+='<button class="btn s" data-a="versenal">Ver otra molestia</button>';
- }else h+='<button class="btn r" data-a="versenal">Tengo una molestia</button>';
- h+='</div></section>';
- h+='<section class="b"><div class="w"><h2>Sus cuidados de hoy</h2><p class="g">Los indicó su doctor. Marque lo que ya hizo.</p>'+CUID.map(function(c){var on=S.hechos[c[0]];return '<button class="it'+(on?' on':'')+'" aria-pressed="'+!!on+'" data-a="hecho" data-x="'+c[0]+'"><i aria-hidden="true">✓</i><span><b>'+c[1]+'</b><span>'+c[2]+'</span></span></button>';}).join('')+'</div></section>';
- h+='<section><div class="w"><h2>¿Cuánto le duele hoy?</h2><p class="g">0 es nada y 10 es lo peor.</p><div class="esc">';
- for(var i=0;i<=10;i++)h+='<button data-a="dolor" data-x="'+i+'"'+(S.dolor===i?' class="on"':'')+'>'+i+'</button>';
- h+='</div>';
- if(S.dolor!==null)h+=S.dolor>=7?'<div class="av ro"><p><b>Le avisamos a su equipo.</b> Si la medicina no le quita el dolor, llame al consultorio. No tome más de lo que dice su receta.</p></div>':'<div class="av ok"><p>Anotado. Su doctor lo ve antes de su cita.</p></div>';
- return h+'</div></section>';
-}
-function equipo(){
- var a=alerta(),ec=estadoCita(),conf=4+(S.cita==='si'?1:0)+(S.hueco==='lleno'?1:0)+(S.avisados?1:0),pend=(S.cita==='pend'||S.cita==='no'?1:0)+(S.avisados?1:2);
- var h='';
- h+='<section class="b"><div class="w"><h2>Requieren atención</h2>';
- if(a.length&&!S.atendida)h+='<div class="av ro"><p><b>María G., día 6, reemplazo de rodilla</b></p><p>'+a.join('. ')+'.</p><p>Ya vio en su link qué hacer.</p><button class="btn c" data-a="atendida">Ya la atendimos</button></div>';
- else if(a.length)h+='<div class="av ok"><p>María G. quedó atendida. Nadie más pendiente.</p></div>';
- else h+='<p class="g">Nadie por ahora. Regrese a Paciente, toque una molestia o marque dolor 8, y vea cómo le llega aquí.</p>';
- h+='</div></section>';
- h+='<section><div class="w"><h2>Citas del '+f(CITA)+'</h2><div class="num"><div><b style="color:var(--ok)">'+conf+'</b><span>confirmadas</span></div><div><b style="color:var(--am)">'+pend+'</b><span>por llamar</span></div></div><p class="g">Su equipo ya no llama a todos: solo a quien no contestó.</p>';
- function ren(hr,n,d,c,t,x){return '<div class="ren"><div class="h">'+hr+'</div><div><b>'+n+'</b><span>'+d+'</span>'+(x||'')+'</div><em class="ch '+c+'" style="font-style:normal">'+t+'</em></div>';}
- h+=ren('9:00','Roberto S.','Primera consulta','ok','Confirmada')+ren('9:30','Elena P.','Control de hombro','ok','Confirmada');
- h+=S.hueco==='lleno'?ren('10:00','Javier M.','Entró de la lista de espera','ok','Confirmada'):ren('10:00',S.hueco==='ofrecido'?'Espacio ofrecido a Javier M.':'Espacio libre','Luis T. canceló ayer',S.hueco==='ofrecido'?'am':'ro',S.hueco==='ofrecido'?'Esperando':'Canceló',S.hueco==='ofrecido'?'<button class="btn c" data-a="acepta">Simular que Javier acepta</button>':'<button class="btn c" data-a="ofrecer">Ofrecer a la lista de espera</button>');
- h+=ren('10:30','María G.','Control de rodilla'+(S.cita==='cambio'?'. Nuevo día: '+S.nueva:''),ec[0],ec[1]);
- h+=S.avisados?ren('11:00','Carlos R.','Control de tobillo','ok','Confirmada'):ren('11:00','Carlos R.','Control de tobillo','am','Sin contestar');
- h+=ren('11:30','Ana V.','Primera consulta','am','Sin contestar')+ren('12:00','Jorge L.','Estudios','ok','Confirmada')+ren('12:30','Silvia N.','Retiro de puntos','ok','Confirmada');
- h+=S.avisados?'<div class="av ok"><p>Segundo aviso enviado. Carlos confirmó; a los demás conviene llamarles.</p></div>':'<button class="btn" data-a="avisar">Mandar segundo aviso a quien no contestó</button>';
- h+='</div></section>';
- h+='<section class="b"><div class="w"><h2>Pacientes en recuperación</h2>';
- h+=ren('Día 6','María G.','Rodilla. '+hechos()+' de '+CUID.length+' cuidados hoy. '+(S.dolor===null?'Sin reportar dolor':'Dolor '+S.dolor+' de 10'),a.length&&!S.atendida?'ro':'ok',a.length&&!S.atendida?'Atender':'Bien');
- h+=ren('Día 3','Pedro A.','Cadera. Lleva 2 días sin abrir su link','am','Llamar')+ren('Día 14','Lucía F.','Rodilla. Dolor 3 de 10, bajando','ok','Bien')+'</div></section>';
- h+='<section><div class="w"><h2>Dar de alta a un paciente</h2><p>Su equipo elige la cirugía y la fecha. El sistema carga las indicaciones que el doctor ya aprobó y manda el link.</p>';
- h+=S.alta?'<div class="av ok"><p><b>Listo.</b> Al paciente le llega su link con cuidados, signos de alarma y citas.</p></div>':'<button class="btn" data-a="alta">Simular: reemplazo de rodilla, operado hoy</button>';
- return h+'</div></section>';
-}
-function mensajes(){
- var L=[['Al salir del hospital','María, este es su link de recuperación: sus cuidados, qué hacer si algo no va bien y sus citas. No tiene que instalar nada.'],
- ['Cada mañana','Buenos días, María. Hoy es su día 6. Aquí están sus cuidados de hoy: [su link]'],
- ['3 días antes de la cita','María, tiene control el '+f(CITA)+' a las 10:30 am. ¿Nos confirma? Sí voy / Cambiar día / No puedo'],
- ['1 día antes, solo si no contestó','María, mañana es su control a las 10:30 am y nos falta su confirmación.'],
- ['Si alguien cancela','Javier, se abrió un espacio el '+f(CITA)+' a las 10:00 am. ¿Lo quiere?'],
- ['Si faltó a su cita','María, hoy no pudimos verla. Su control es importante. Elija otro día aquí: [su link]']];
- return '<section class="b"><div class="w"><h2>Lo que le llega al paciente por WhatsApp</h2><p class="g">Sale solo, a nombre de su consultorio. El doctor aprueba el texto y los días.</p>'+L.map(function(m){return '<div class="cuando">'+m[0]+'</div><div class="msg">'+m[1]+'</div>';}).join('')+'</div></section>'+
- '<section><div class="w"><h2>Para usarlo con sus pacientes</h2><p>1. El doctor nos da la hoja de indicaciones de sus cirugías más comunes.</p><p>2. La convertimos en el link y el doctor la aprueba.</p><p>3. Su equipo da de alta a cada paciente y atiende solo los avisos.</p></div></section>';
-}
-function pintar(){document.getElementById('app').innerHTML={p:paciente,e:equipo,m:mensajes}[tab]();document.querySelectorAll('nav button').forEach(function(b){b.className=b.dataset.t===tab?'on':'';b.setAttribute('aria-current',b.dataset.t===tab?'page':'false');});}
-var tt;function aviso(t){var e=document.getElementById('ti');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true;},3200);}
-document.addEventListener('click',function(ev){
- var b=ev.target.closest('button');if(!b)return;
- if(b.dataset.t){tab=b.dataset.t;pintar();scrollTo(0,0);return;}
- var a=b.dataset.a,x=b.dataset.x;if(!a)return;
- if(a==='si'){S.cita='si';aviso('Su equipo ya ve la cita confirmada');}
- if(a==='no'){S.cita='no';aviso('Su equipo ya sabe y puede llamarle');}
- if(a==='cambio')S.ver='cambio';if(a==='volver')S.ver='';
- if(a==='mover'){S.cita='cambio';S.nueva=OTRAS[+x];S.ver='';aviso('La agenda de su equipo ya cambió');}
- if(a==='versenal')S.ver='senal';
- if(a==='senal'){S.senal=+x;S.ver='';if(SEN[S.senal][1]!=='n')S.atendida=false;}
- if(a==='llamar')aviso('En la demostración no se llama. Aquí marcaría a: '+x);
- if(a==='hecho')S.hechos[x]=!S.hechos[x];
- if(a==='dolor'){S.dolor=+x;if(S.dolor>=7)S.atendida=false;}
- if(a==='atendida')S.atendida=true;
- if(a==='ofrecer')S.hueco='ofrecido';if(a==='acepta')S.hueco='lleno';
- if(a==='avisar')S.avisados=true;if(a==='alta')S.alta=true;
- if(a==='reset'){nuevo();tab='p';scrollTo(0,0);}
- pintar();
-});
-pintar();
-})();
-</script>
+<nav id="tabs"></nav>
+<div id="velo" hidden></div>
+<section id="hoja" hidden></section>
+<div id="avisos" aria-live="polite"></div>
+<script src="app.js"></script>
 </body>
 </html>
