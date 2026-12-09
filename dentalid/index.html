@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dentalid Depósito Dental · Demo de página web</title>
+<style>
+  :root{--a:#0E8C8A;--a2:#0B6F6D;--claro:#E8F6F5;--osc:#0F2A3A;--txt:#1d2b36;--gris:#61707c;--bl:#fff;--linea:#dfe9ec}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.55 Inter,Helvetica,Arial,sans-serif;color:var(--txt);background:#fff}
+  a{color:inherit}
+  h1,h2,h3{line-height:1.2;margin:0}
+  .demo{background:#FEF3C7;color:#7c4a03;font-size:12.5px;text-align:center;padding:7px 12px}
+  .demo b{font-weight:700}
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+  nav .in{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--osc);text-decoration:none}
+  .logo span{color:var(--a)}
+  .logo svg{width:34px;height:34px}
+  nav .links{display:flex;gap:18px;margin-left:auto;font-size:14.5px}
+  nav .links a{text-decoration:none;color:var(--gris)} nav .links a:hover{color:var(--a)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--a);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:600 15px Inter,Helvetica,sans-serif;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--a2)}
+  .btn.sec{background:#fff;color:var(--a);border:1.5px solid var(--a)}
+  .btn.peq{padding:8px 12px;font-size:13.5px;border-radius:8px}
+  .carrito-btn{position:relative;background:var(--osc)}
+  .carrito-btn i{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;font-style:normal;font-size:11px;border-radius:99px;padding:1px 6px}
+  header.hero{background:linear-gradient(135deg,var(--osc) 0%,#123f52 60%,var(--a2) 100%);color:#fff;padding:64px 20px 72px}
+  .hero .in{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  .hero h1{font-size:44px;font-weight:800;letter-spacing:-.5px}
+  .hero p.sub{font-size:18px;color:#cfe9ea;margin:16px 0 26px;max-width:560px}
+  .buscador{display:flex;background:#fff;border-radius:12px;overflow:hidden;max-width:560px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .buscador input{flex:1;border:0;padding:16px 18px;font:16px Inter,Helvetica,sans-serif;outline:none;color:var(--txt)}
+  .buscador button{border:0;background:var(--a);color:#fff;padding:0 22px;font:600 15px Inter,sans-serif;cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 12px;font-size:13px}
+  .hero .tarjeta{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:24px}
+  .hero .tarjeta h3{font-size:18px;margin-bottom:14px}
+  .hero .tarjeta li{margin:9px 0;list-style:none;display:flex;gap:10px}
+  .hero .tarjeta ul{padding:0;margin:0}
+  section{padding:64px 20px;border-top:1px solid var(--linea)}
+  section .in{max-width:1140px;margin:0 auto}
+  section.alt{background:var(--claro)}
+  .tit{font-size:32px;font-weight:800;color:var(--osc)}
+  .tit+p{color:var(--gris);margin:8px 0 28px;max-width:680px}
+  .modo{display:inline-flex;background:#fff;border:1px solid var(--linea);border-radius:10px;padding:4px;margin-bottom:22px}
+  .modo button{border:0;background:transparent;padding:9px 14px;border-radius:7px;font:600 14px Inter,sans-serif;color:var(--gris);cursor:pointer}
+  .modo button.on{background:var(--a);color:#fff}
+  .cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .cats button{border:1px solid var(--linea);background:#fff;border-radius:99px;padding:8px 14px;font:500 14px Inter,sans-serif;cursor:pointer;color:var(--txt)}
+  .cats button.on{background:var(--osc);color:#fff;border-color:var(--osc)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .prod{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .prod .ic{height:96px;border-radius:10px;background:var(--claro);display:flex;align-items:center;justify-content:center;font-size:40px}
+  .prod h4{margin:4px 0 0;font-size:15.5px}
+  .prod small{color:var(--gris);font-size:12.5px}
+  .prod .precio{font-size:13px;color:var(--a2);font-weight:600}
+  .prod .acc{margin-top:auto}
+  .vacio{color:var(--gris);padding:20px 0}
+  .kits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .kit{background:#fff;border-radius:14px;border:1px solid var(--linea);padding:22px}
+  .kit h3{font-size:18px;color:var(--osc)}
+  .kit .et{display:inline-block;font-size:11.5px;font-weight:700;color:var(--a2);background:var(--claro);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+  .kit ul{padding-left:18px;color:var(--gris);font-size:14px;margin:12px 0 18px}
+  .cursos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .curso{border:1px solid var(--linea);border-radius:14px;padding:22px;display:flex;gap:18px;align-items:flex-start;background:#fff}
+  .curso .fecha{min-width:70px;text-align:center;background:var(--osc);color:#fff;border-radius:10px;padding:10px 6px;font-size:12px;line-height:1.3}
+  .curso .fecha b{display:block;font-size:20px}
+  .curso h3{font-size:18px;color:var(--osc)}
+  .curso p{color:var(--gris);font-size:14px;margin:6px 0 12px}
+  .salud{background:var(--osc);color:#fff}
+  .salud .tit{color:#fff}
+  .salud .tit+p{color:#b9d3dc}
+  .salud .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+  .salud .col{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:20px;background:rgba(255,255,255,.04)}
+  .salud .col h3{font-size:16.5px;margin-bottom:6px}
+  .salud .col p{color:#b9d3dc;font-size:14px;margin:0}
+  .salud .codigo{display:inline-block;margin-left:10px;font-size:13px;color:#b9d3dc}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .info .bloque{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:24px}
+  .info h3{font-size:18px;color:var(--osc);margin-bottom:12px}
+  .info table{width:100%;font-size:14.5px;border-collapse:collapse}
+  .info td{padding:6px 0;border-bottom:1px solid var(--linea)}
+  .info td:last-child{text-align:right;color:var(--gris)}
+  .info .dato{display:flex;gap:10px;margin:10px 0;font-size:15px}
+  footer{background:var(--osc);color:#9fb7c2;padding:28px 20px;font-size:13px;text-align:center}
+  footer b{color:#fff}
+  .wa-flot{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;border:0}
+  .wa-flot svg{width:30px;height:30px;fill:#fff}
+  /* modal y panel */
+  .velo{position:fixed;inset:0;background:rgba(10,25,35,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+  .velo.on{display:flex}
+  .modal{background:#fff;border-radius:16px;max-width:460px;width:100%;padding:24px;max-height:88vh;overflow:auto}
+  .modal h3{color:var(--osc);margin-bottom:10px}
+  .wa-burbuja{background:#DCF8C6;border-radius:10px 10px 2px 10px;padding:12px 14px;font-size:14px;white-space:pre-line;margin:12px 0;color:#111}
+  .wa-cab{background:#075E54;color:#fff;border-radius:10px 10px 0 0;padding:10px 14px;font-size:14px;font-weight:600;margin:-4px 0 0}
+  .wa-fondo{background:#ECE5DD;border-radius:0 0 10px 10px;padding:10px 12px 12px}
+  .nota-demo{font-size:12.5px;color:#7c4a03;background:#FEF3C7;border-radius:8px;padding:8px 10px;margin-top:10px}
+  .linea-ped{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea);font-size:14.5px}
+  .cant{display:flex;gap:6px;align-items:center}
+  .cant button{width:26px;height:26px;border-radius:6px;border:1px solid var(--linea);background:#fff;cursor:pointer}
+  label{display:block;font-size:13.5px;color:var(--gris);margin:10px 0 4px}
+  input.c,select.c{width:100%;padding:10px 12px;border:1px solid var(--linea);border-radius:8px;font:15px Inter,sans-serif}
+  .fila-btn{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--osc);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;z-index:60;display:none}
+  @media (max-width:980px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .hero .in{grid-template-columns:1fr}
+    .kits,.salud .cols{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:720px){
+    nav .links{display:none}
+    .hero h1{font-size:32px} header.hero{padding:44px 18px 52px}
+    .hero p.sub{font-size:16px}
+    section{padding:48px 16px}
+    .tit{font-size:26px}
+    .grid{grid-template-columns:1fr 1fr;gap:12px}
+    .prod{padding:12px} .prod .ic{height:76px;font-size:32px}
+    .kits,.cursos,.salud .cols,.info{grid-template-columns:1fr}
+    .curso{flex-direction:column}
+  }
+  @media (max-width:380px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div class="demo"><b>Demo de evaluación preparada por VYNTRA para Dentalid.</b> No es la página oficial. Colores, logo y fechas son de ejemplo; los botones no mandan mensajes ni cobran.</div>
+
+<nav><div class="in">
+  <a class="logo" href="#inicio">
+    <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0E8C8A"/><path d="M13 11c-3 0-5 2.6-5 6 0 4 2 6 3 10 .6 2.4 1.4 4 2.8 4 1.6 0 2-2.4 2.6-5 .4-1.6.9-2.6 2.6-2.6s2.2 1 2.6 2.6c.6 2.6 1 5 2.6 5 1.4 0 2.2-1.6 2.8-4 1-4 3-6 3-10 0-3.4-2-6-5-6-2.4 0-3.6 1.4-6 1.4S15.4 11 13 11z" fill="#fff"/></svg>
+    Dental<span>id</span>
+  </a>
+  <div class="links"><a href="#catalogo">Catálogo</a><a href="#estudiantes">Estudiantes</a><a href="#cursos">Cursos</a><a href="#consultorio">Para tu consultorio</a><a href="#visitanos">Visítanos</a></div>
+  <button class="btn peq carrito-btn" onclick="abrirPedido()">Mi pedido <i id="nPed">0</i></button>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="in">
+  <div>
+    <h1>Todo para tu consultorio y tu laboratorio, en Chihuahua.</h1>
+    <p class="sub">Material, instrumental y equipo dental para estudiantes y dentistas. Busca, arma tu pedido y te lo llevamos el mismo día.</p>
+    <form class="buscador" onsubmit="buscar(event)">
+      <input id="q" placeholder="Busca: alginato, resina, tijeras Iris…" autocomplete="off">
+      <button>Buscar</button>
+    </form>
+    <div class="chips"><span>Entrega el mismo día en Chihuahua</span><span>Pago con tarjeta</span><span>Cursos de actualización</span></div>
+  </div>
+  <div class="tarjeta">
+    <h3>¿Cómo pedir?</h3>
+    <ul>
+      <li><b>1.</b> Busca o elige por categoría.</li>
+      <li><b>2.</b> Agrega a tu pedido.</li>
+      <li><b>3.</b> Envíalo por WhatsApp (o paga en línea).</li>
+      <li><b>4.</b> Recoge en Misioneros 2719 o te lo llevamos.</li>
+    </ul>
+  </div>
+</div></header>
+
+<section id="catalogo"><div class="in">
+  <h2 class="tit">Catálogo</h2>
+  <p>Los productos que más piden nuestros clientes. ¿No encuentras algo? Escríbenos y te decimos si lo tenemos.</p>
+  <div class="modo" title="Solo en la demo: compara las dos opciones de página">
+    <button id="mA" class="on" onclick="setModo('A')">Opción A · Pedido por WhatsApp</button>
+    <button id="mB" onclick="setModo('B')">Opción B · Tienda en línea</button>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="alt" id="estudiantes"><div class="in">
+  <h2 class="tit">Para estudiantes</h2>
+  <p>Tu lista de material por materia, lista para pedir de una vez. Llega con tu lista y nosotros te la armamos.</p>
+  <div class="kits" id="kits"></div>
+</div></section>
+
+<section id="cursos"><div class="in">
+  <h2 class="tit">Cursos y conferencias</h2>
+  <p>Actualización práctica para dentistas y estudiantes, con cupo limitado. Regístrate en línea y te confirmamos por WhatsApp.</p>
+  <div class="cursos" id="listaCursos"></div>
+</div></section>
+
+<section class="salud" id="consultorio"><div class="in">
+  <h2 class="tit">Para tu consultorio</h2>
+  <p>En Dentalid te recomendamos herramientas que le sirven a tu consultorio. Ahora, una agenda que trabaja por ti, de VYNTRA, nuestro aliado en Chihuahua.</p>
+  <div class="cols">
+    <div class="col"><h3>Confirma tus citas por WhatsApp</h3><p>Cada paciente recibe su recordatorio y confirma con un toque.</p></div>
+    <div class="col"><h3>Llena los huecos de cancelaciones</h3><p>Lista de espera: si alguien cancela, se ofrece el espacio al siguiente.</p></div>
+    <div class="col"><h3>Pacientes que regresan</h3><p>Avisa a cada paciente cuando le toca su limpieza o su revisión.</p></div>
+  </div>
+  <button class="btn" onclick="abrirSalud()">Quiero que me contacten</button><span class="codigo">Código de aliado: <b>DENTALID</b></span>
+</div></section>
+
+<section class="alt" id="visitanos"><div class="in">
+  <h2 class="tit">Visítanos</h2>
+  <p>Estamos en la colonia San Felipe, en la ciudad de Chihuahua.</p>
+  <div class="info">
+    <div class="bloque">
+      <h3>Dentalid Depósito Dental</h3>
+      <div class="dato">📍 <span>Misioneros 2719, Col. San Felipe, 31203 Chihuahua, Chih.</span></div>
+      <div class="dato">📞 <span>614 234 9633</span></div>
+      <div class="dato">✉️ <span>hola@depositodentalid.com</span></div>
+      <div class="dato">📷 <span>@dentalid.depositodental</span></div>
+      <div class="fila-btn"><a class="btn sec peq" href="https://www.google.com/maps/search/?api=1&query=Misioneros+2719+San+Felipe+Chihuahua" target="_blank" rel="noopener">Cómo llegar</a></div>
+    </div>
+    <div class="bloque">
+      <h3>Horario</h3>
+      <table>
+        <tr><td>Lunes a viernes</td><td>8:30 a 18:30</td></tr>
+        <tr><td>Sábado</td><td>9:00 a 15:00</td></tr>
+        <tr><td>Domingo</td><td>Cerrado</td></tr>
+      </table>
+      <p style="color:var(--gris);font-size:14px;margin-top:14px">Pedidos por WhatsApp en horario de tienda. Entrega el mismo día dentro de la ciudad.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><b>Dentalid Depósito Dental</b> · Chihuahua, desde 2020<br>Demo de evaluación hecha por VYNTRA Intelligent Systems. Su contenido, código y diseño son de VYNTRA hasta que exista un contrato firmado.</footer>
+
+<button class="wa-flot" onclick="abrirPedido()" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.5.7 4.8 2 6.8L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm0 22.9c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.4S21.8 25.9 16 25.9zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></button>
+
+<div class="velo" id="velo" onclick="if(event.target===this)cerrar()"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS = {
+  todos:'Todos', operatoria:'Operatoria', protesis:'Prótesis y laboratorio', instrumental:'Instrumental', proteccion:'Protección', equipo:'Equipo y prácticas'
+};
+const PRODUCTOS = [
+  ['Resina compuesta','operatoria','🦷','Restauraciones directas'],
+  ['Barreras de protección','operatoria','🧴','Para lámpara, sillón y equipo'],
+  ['Silicona por condensación','operatoria','🧪','Impresiones de precisión'],
+  ['Alginato','protesis','🫙','Impresiones de estudio'],
+  ['Acrílico','protesis','🧱','Autocurable y termocurable'],
+  ['Monómero','protesis','💧','Para acrílico'],
+  ['Yeso','protesis','⚪','Para modelos de estudio y trabajo'],
+  ['Separador yeso-acrílico','protesis','🧴','Laboratorio'],
+  ['Barra de modelina','protesis','🟫','Impresiones preliminares'],
+  ['Polycrill','protesis','🧱','Laboratorio dental'],
+  ['Taza y espátula para alginato','instrumental','🥣','Mezcla sin grumos'],
+  ['Espátula para cemento','instrumental','🔧','Acero inoxidable'],
+  ['Tijeras Iris','instrumental','✂️','Rectas y curvas'],
+  ['Caimanes','instrumental','📎','Porta baberos'],
+  ['Cuchillas Rim Lock','instrumental','🔪','Cucharillas para impresión'],
+  ['Loseta de vidrio','instrumental','🔲','Mezcla de cementos'],
+  ['Godete y gotero de vidrio','instrumental','🫗','Laboratorio y clínica'],
+  ['Bata','proteccion','🥼','Desechable y de tela'],
+  ['Careta','proteccion','🛡️','Protección facial'],
+  ['Cubrebocas','proteccion','😷','Caja'],
+  ['Gorro','proteccion','🧢','Desechable'],
+  ['Campos y baberos','proteccion','🧻','Desechables'],
+  ['Gasas','proteccion','🩹','Paquete'],
+  ['Jeringa monojet','proteccion','💉','Desechable'],
+  ['Micromotor','equipo','⚙️','Para laboratorio y clínica'],
+  ['Borla de manta','equipo','🧶','Pulido'],
+  ['Tipodonto','equipo','🦷','Para prácticas'],
+];
+const KITS = [
+  ['Prótesis total','Ejemplo de lista',['Acrílico y monómero','Yeso','Separador yeso-acrílico','Barra de modelina','Loseta y espátula']],
+  ['Operatoria dental','Ejemplo de lista',['Tipodonto','Resina compuesta','Espátula para cemento','Godete y gotero','Barreras de protección']],
+  ['Clínica (primer día)','Ejemplo de lista',['Bata y gorro','Careta y cubrebocas','Campos y baberos','Caimanes','Gasas']],
+];
+const CURSOS = [
+  ['ENE','—','Curso de resinas','Técnica de estratificación y acabado para restauraciones directas. Práctico.'],
+  ['FEB','—','Curso de encerado','Encerado diagnóstico y anatomía dental, paso a paso.'],
+  ['MAR','—','Caracterización','Color y caracterización para resultados naturales.'],
+  ['ABR','—','Conferencia: Hablemos de adhesión','Protocolos de adhesión actuales y errores frecuentes.'],
+];
+let modo='A', cat='todos', q='', pedido={};
+
+function setModo(m){modo=m;document.getElementById('mA').classList.toggle('on',m==='A');document.getElementById('mB').classList.toggle('on',m==='B');pintar();}
+function pintarCats(){document.getElementById('cats').innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="${k===cat?'on':''}" onclick="cat='${k}';pintarCats();pintar()">${v}</button>`).join('');}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+function pintar(){
+  const lista=PRODUCTOS.filter(p=>(cat==='todos'||p[1]===cat)&&(!q||norm(p[0]+' '+p[3]).includes(norm(q))));
+  document.getElementById('grid').innerHTML=lista.length?lista.map(p=>{
+    const i=PRODUCTOS.indexOf(p);
+    return `<div class="prod"><div class="ic">${p[2]}</div><h4>${p[0]}</h4><small>${p[3]}</small>
+      ${modo==='B'?'<div class="precio">Precio en la tienda real</div>':''}
+      <div class="acc"><button class="btn peq" style="width:100%;justify-content:center" onclick="agregar(${i})">${modo==='A'?'Agregar a mi pedido':'Agregar al carrito'}</button></div></div>`;
+  }).join(''):'<div class="vacio">No encontramos ese producto en la demo. En la página real: "¿No lo encuentras? Pregúntanos por WhatsApp".</div>';
+}
+function buscar(e){e.preventDefault();q=document.getElementById('q').value.trim();cat='todos';pintarCats();pintar();document.getElementById('catalogo').scrollIntoView();}
+function agregar(i){pedido[i]=(pedido[i]||0)+1;contar();toast(PRODUCTOS[i][0]+' agregado a tu pedido');}
+function contar(){document.getElementById('nPed').textContent=Object.values(pedido).reduce((a,b)=>a+b,0);}
+function cambiar(i,d){pedido[i]=(pedido[i]||0)+d;if(pedido[i]<=0)delete pedido[i];contar();abrirPedido();}
+function abrir(html){document.getElementById('modal').innerHTML=html;document.getElementById('velo').classList.add('on');}
+function cerrar(){document.getElementById('velo').classList.remove('on');}
+function textoPedido(){return Object.entries(pedido).map(([i,n])=>`• ${n} x ${PRODUCTOS[i][0]}`).join('\n');}
+function abrirPedido(){
+  const ids=Object.keys(pedido);
+  if(!ids.length){abrir(`<h3>Tu pedido está vacío</h3><p style="color:var(--gris)">Agrega productos del catálogo o escríbenos directo por WhatsApp.</p><div class="fila-btn"><button class="btn" onclick="cerrar();document.getElementById('catalogo').scrollIntoView()">Ver catálogo</button><button class="btn sec" onclick="whats('Hola, quiero hacer un pedido.')">Escribir por WhatsApp</button></div>`);return;}
+  abrir(`<h3>${modo==='A'?'Mi pedido':'Mi carrito'}</h3>`+ids.map(i=>`<div class="linea-ped"><span>${PRODUCTOS[i][0]}</span><span class="cant"><button onclick="cambiar(${i},-1)">−</button>${pedido[i]}<button onclick="cambiar(${i},1)">+</button></span></div>`).join('')+
+   `<label>Nombre o consultorio</label><input class="c" id="nom" placeholder="Ej. Dra. Pérez, consultorio dental">
+    <label>Entrega</label><select class="c" id="ent"><option>Paso a recoger a Misioneros 2719</option><option>Envío el mismo día (Chihuahua)</option></select>
+    <div class="fila-btn">${modo==='A'?`<button class="btn" onclick="enviarPedido()">Enviar pedido por WhatsApp</button>`:`<button class="btn" onclick="pagar()">Pagar con tarjeta</button>`}<button class="btn sec" onclick="cerrar()">Seguir comprando</button></div>`);
+}
+function enviarPedido(){
+  const nom=document.getElementById('nom').value||'(nombre)';const ent=document.getElementById('ent').value;
+  whats(`Hola Dentalid, soy ${nom}. Quiero este pedido:\n${textoPedido()}\nEntrega: ${ent}`);
+}
+function whats(msg){
+  abrir(`<h3>Así le llega a Dentalid</h3><div class="wa-cab">Dentalid Depósito Dental</div><div class="wa-fondo"><div class="wa-burbuja">${msg.replace(/</g,'&lt;')}</div></div>
+   <div class="nota-demo">En la página real, este botón abre WhatsApp con el mensaje ya escrito y el cliente solo le da enviar. En la demo no se manda nada.</div>
+   <div class="fila-btn"><button class="btn" onclick="cerrar()">Entendido</button></div>`);
+}
+function pagar(){
+  abrir(`<h3>Pago en línea</h3><p style="color:var(--gris);font-size:14px">${textoPedido().replace(/\n/g,'<br>')}</p>
+   <label>Tarjeta</label><input class="c" placeholder="•••• •••• •••• ••••" disabled>
+   <div class="nota-demo">En la tienda real: cobro con tarjeta (Mercado Pago, PayPal o Stripe), el dinero llega a la cuenta de Dentalid y el pedido entra a su panel con aviso. En la demo no se cobra nada.</div>
+   <div class="fila-btn"><button class="btn" onclick="cerrar();pedido={};contar();toast('Pedido de prueba recibido')">Simular pago</button></div>`);
+}
+function pintarKits(){document.getElementById('kits').innerHTML=KITS.map((k,i)=>`<div class="kit"><span class="et">${k[1]}</span><h3>${k[0]}</h3><ul>${k[2].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn peq" onclick="kit(${i})">Pedir esta lista</button></div>`).join('');}
+function kit(i){whats(`Hola Dentalid, soy estudiante. Quiero la lista de ${KITS[i][0]}:\n${KITS[i][2].map(x=>'• '+x).join('\n')}`);}
+function pintarCursos(){document.getElementById('listaCursos').innerHTML=CURSOS.map((c,i)=>`<div class="curso"><div class="fecha">${c[0]}<b>${c[1]}</b>2027</div><div><h3>${c[2]}</h3><p>${c[3]}</p><button class="btn peq" onclick="registro(${i})">Registrarme</button></div></div>`).join('');}
+function registro(i){
+  abrir(`<h3>Registro: ${CURSOS[i][2]}</h3><label>Nombre</label><input class="c" placeholder="Nombre completo"><label>WhatsApp</label><input class="c" placeholder="10 dígitos"><label>Soy</label><select class="c"><option>Dentista</option><option>Estudiante</option><option>Técnico dental</option></select>
+   <div class="nota-demo">En la página real: el registro llega a Dentalid con aviso, se confirma por WhatsApp y se puede apartar con pago. Fechas de ejemplo.</div>
+   <div class="fila-btn"><button class="btn" onclick="cerrar();toast('Registro de prueba guardado')">Registrarme</button></div>`);
+}
+function abrirSalud(){
+  abrir(`<h3>Te contactamos</h3><p style="color:var(--gris);font-size:14px">Déjanos tus datos y el equipo de VYNTRA te enseña cómo funciona la agenda en tu consultorio.</p><label>Nombre</label><input class="c" placeholder="Dr. / Dra."><label>Consultorio</label><input class="c"><label>WhatsApp</label><input class="c" placeholder="10 dígitos">
+   <div class="nota-demo">Llega a VYNTRA marcado como recomendado por Dentalid (código DENTALID), para que la comisión quede a su nombre. En la demo no se manda nada.</div>
+   <div class="fila-btn"><button class="btn" onclick="cerrar();toast('Solicitud de prueba registrada')">Enviar</button></div>`);
+}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200);}
+pintarCats();pintar();pintarKits();pintarCursos();
+</script>
+</body>
+</html>
