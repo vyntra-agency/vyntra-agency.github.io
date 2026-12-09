@@ -1,0 +1,15 @@
+{
+  "name": "VYNTRA Salud",
+  "short_name": "VYNTRA Salud",
+  "description": "La agenda del consultorio que se confirma y se llena sola.",
+  "lang": "es-MX",
+  "start_url": "./#/c/hoy",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D1F40",
+  "theme_color": "#0D1F40",
+  "icons": [
+    { "src": "icons/marca.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
