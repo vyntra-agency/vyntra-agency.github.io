@@ -691,12 +691,25 @@ html.usd [data-solo-mx]{display:none!important}
 .g-nota{margin-top:26px;padding:16px 20px;border-left:3px solid var(--cobalto);background:rgba(37,99,235,.06);font-size:14px;color:#3d3d3d;border-radius:0 8px 8px 0}
 .g-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:56px}
 .g-pasos .paso-n{margin-bottom:18px}
+.g-giros{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border-top:1px solid var(--linea)}
+.g-entrega{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;margin-top:40px;border-top:1px solid var(--linea)}
+.g-entrega li{padding:18px 0 18px 32px;position:relative;font-size:15.5px;color:#333;border-bottom:1px solid var(--linea)}
+.g-entrega li::before{content:'';position:absolute;left:6px;top:24px;width:11px;height:6px;border:solid var(--cobalto);border-width:0 0 2.2px 2.2px;transform:rotate(-45deg)}
+.g-ejemplos{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid rgba(37,99,235,.15)}
+.g-ejemplos>div{padding:28px 28px 28px 0;border-bottom:1px solid rgba(37,99,235,.15)}
+.g-ejemplos>div:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid rgba(37,99,235,.15)}
+.g-ejemplos h3{font-family:var(--serif);font-size:19px;color:var(--marina);margin-bottom:8px}
+.g-ejemplos p{font-size:14.5px;color:var(--gris)}
+.g-giros li{padding:18px 16px 18px 0;font-family:var(--serif);font-size:17px;color:var(--marina);border-bottom:1px solid var(--linea)}
 @media (max-width:900px){
   .g-hero{padding:100px var(--pad-x) 64px}
   .g-hero .wrap{grid-template-columns:1fr;gap:40px}
   .g-hero h1{font-size:38px}
   .g-hero .dm{margin:0 auto}
   .probs,.sols,.g-pasos{grid-template-columns:1fr}
+  .g-giros{grid-template-columns:1fr 1fr}
+  .g-entrega,.g-ejemplos{grid-template-columns:1fr}
+  .g-ejemplos>div,.g-ejemplos>div:not(:nth-child(3n+1)){padding:22px 0;border-left:0}
   .prob,.prob:not(:first-child){padding:26px 0;border-left:0}
   .prob:not(:first-child){border-top:1px solid var(--linea)}
 }
@@ -832,6 +845,7 @@ html.usd [data-solo-mx]{display:none!important}
       <a href="../">Inicio</a>
       <a href="../restaurantes/">Restaurantes</a>
       <a href="../clinicas/">Clínicas y consultorios</a>
+      <a href="../consultoria/">Empresas medianas</a>
       <a href="https://vyntraex.com/agro/">Ranchos</a>
       <a href="../privacy.html">Aviso de privacidad</a>
     </div>
