@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cuartel VYNTRA | Conoce cómo trabajamos</title>
+<meta name="description" content="Recorre el Cuartel VYNTRA, nuestra oficina virtual en 3D: conoce las líneas de VYNTRA, empresa de tecnología e inteligencia artificial de Chihuahua, México.">
+<meta property="og:title" content="Cuartel VYNTRA | Conoce cómo trabajamos">
+<meta property="og:description" content="Una oficina virtual en 3D: un robot te guía y cada línea de VYNTRA se presenta.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vyntra-agency.github.io/cuartel/portada.jpg">
+<meta name="theme-color" content="#0D1F40">
+<link rel="icon" href="logo.jpg">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: Inter, Helvetica, Arial, sans-serif; color: #fff; background: #0D1F40; overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+#escena { position: fixed; inset: 0; }
+#escena canvas { display: block; touch-action: none; }
+#etiquetas { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.tag { position: absolute; left: 0; top: 0; pointer-events: auto; display: flex; align-items: center; gap: 6px; white-space: nowrap; background: rgba(13,31,64,.88); border: 1px solid rgba(107,168,245,.45); border-radius: 20px; padding: 5px 12px; font: 12px Inter, Arial, sans-serif; color: #fff; cursor: pointer; }
+.tag b { font: 700 13px Georgia, serif; }
+.tag i, .tag span { display: none; }
+.tag:hover { border-color: #2563EB; background: #2563EB; }
+
+.barra { position: fixed; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; padding-top: max(14px, env(safe-area-inset-top)); background: linear-gradient(rgba(7,19,40,.75), rgba(7,19,40,0)); z-index: 10; pointer-events: none; }
+.barra > * { pointer-events: auto; }
+.marca { display: flex; align-items: center; gap: 10px; }
+.marca img { width: 34px; height: 34px; border-radius: 50%; }
+.marca b { font: 700 18px Georgia, serif; letter-spacing: 1px; display: block; }
+.marca small { font-size: 11px; color: #6BA8F5; }
+.wa { background: #2563EB; color: #fff; border-radius: 10px; padding: 10px 16px; font: 700 14px Inter, Arial, sans-serif; white-space: nowrap; }
+.wa:hover { background: #1d4ed8; }
+
+/* recorrido */
+#pTitulo { position: fixed; left: 0; right: 0; top: 16%; text-align: center; opacity: 0; pointer-events: none; z-index: 5; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+#pTitulo small { display: block; color: #6BA8F5; font-size: clamp(18px, 3vw, 28px); }
+#pTitulo b { display: block; font: 700 clamp(34px, 7vw, 72px) Georgia, serif; letter-spacing: 1px; }
+#pRotulo { position: fixed; left: clamp(20px, 5vw, 60px); bottom: 16%; opacity: 0; pointer-events: none; z-index: 5; border-left: 6px solid #2563EB; padding-left: 16px; text-shadow: 0 2px 14px rgba(0,0,0,.55); }
+#pRotulo b { display: block; font: 700 clamp(30px, 5vw, 54px) Georgia, serif; }
+#pRotulo span { display: block; color: #dbe7fb; font-size: clamp(15px, 2vw, 22px); margin-top: 4px; }
+#pNegro { position: fixed; inset: 0; background: #000; opacity: 1; pointer-events: none; z-index: 4; }
+#saltar { position: fixed; right: 18px; bottom: 22px; bottom: max(22px, env(safe-area-inset-bottom)); z-index: 11; background: rgba(13,31,64,.85); border: 1px solid rgba(107,168,245,.5); color: #fff; border-radius: 10px; padding: 10px 16px; font: 600 14px Inter, Arial, sans-serif; cursor: pointer; }
+
+/* explorar */
+.vistas { position: fixed; left: 50%; bottom: 16px; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: none; gap: 4px; flex-wrap: wrap; justify-content: center; max-width: calc(100% - 20px); background: rgba(13,31,64,.86); border: 1px solid rgba(37,99,235,.35); border-radius: 14px; padding: 6px; z-index: 10; }
+.libre .vistas { display: flex; }
+.libre #saltar { display: none; }
+.vistas button { background: none; border: 0; color: rgba(255,255,255,.85); font: 600 13px Inter, Arial, sans-serif; padding: 8px 11px; border-radius: 9px; cursor: pointer; }
+.vistas button:hover { background: rgba(37,99,235,.3); color: #fff; }
+.vistas button.on { background: #2563EB; color: #fff; }
+.pista { position: fixed; left: 50%; top: 76px; transform: translateX(-50%); background: rgba(13,31,64,.88); border: 1px solid rgba(107,168,245,.4); border-radius: 12px; padding: 9px 14px; font-size: 13px; z-index: 9; display: none; text-align: center; max-width: calc(100% - 24px); }
+.libre .pista { display: block; }
+
+.velo { position: fixed; inset: 0; background: rgba(5,12,28,.55); display: none; z-index: 30; }
+.velo.on { display: block; }
+.carta { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100% - 32px)); background: #10244a; border: 1px solid rgba(37,99,235,.5); border-radius: 16px; padding: 28px 26px; z-index: 31; display: none; text-align: center; }
+.carta.on { display: block; }
+.carta img { width: 74px; height: 74px; border-radius: 50%; border: 3px solid #2563EB; }
+.carta h2 { font: 700 26px Georgia, serif; margin: 12px 0 6px; }
+.carta p { color: rgba(255,255,255,.8); font-size: 15px; line-height: 1.5; }
+.carta .lema { color: #6BA8F5; font: italic 16px Georgia, serif; margin: 6px 0 16px; }
+.botones { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+.btn { display: block; border: 0; border-radius: 10px; padding: 12px 16px; font: 700 15px Inter, Arial, sans-serif; cursor: pointer; text-align: center; }
+.btn.azul { background: #2563EB; color: #fff; }
+.btn.claro { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.18); }
+
+.panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(410px, 100%); background: #10244a; border-left: 1px solid rgba(37,99,235,.45); padding: 30px 26px; overflow-y: auto; transform: translateX(100%); transition: transform .22s; z-index: 32; }
+.panel.on { transform: none; }
+.panel .cerrar { position: absolute; top: 12px; right: 16px; background: none; border: 0; color: #fff; font-size: 30px; cursor: pointer; }
+.panel .linea { color: #6BA8F5; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+.panel h3 { font: 700 28px Georgia, serif; margin: 6px 0 4px; }
+.panel .frase { font: italic 17px Georgia, serif; color: #dbe7fb; margin-bottom: 16px; }
+.panel h4 { font-size: 13px; color: #6BA8F5; margin: 18px 0 6px; text-transform: uppercase; letter-spacing: .5px; }
+.panel p { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.88); }
+.panel .btn { margin-top: 22px; }
+
+.nota { position: fixed; left: 14px; bottom: 8px; font-size: 11px; color: rgba(255,255,255,.55); z-index: 9; display: none; }
+.libre .nota { display: block; }
+#sin3d { display: none; position: fixed; inset: 0; padding: 120px 30px; text-align: center; z-index: 40; background: #0D1F40; }
+#sin3d p { margin: 10px auto 20px; max-width: 420px; color: rgba(255,255,255,.8); }
+
+@media (max-width: 700px) {
+  .barra { padding: 10px 12px; }
+  .marca small { display: none; }
+  .wa { padding: 9px 12px; font-size: 13px; }
+  #pRotulo { bottom: 22%; }
+  .vistas button { font-size: 12px; padding: 7px 8px; }
+  .pista { top: 62px; font-size: 12px; }
+  .nota { display: none !important; }
+  .tag { font-size: 11px; padding: 4px 9px; } .tag b { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<div id="escena"></div>
+<div id="etiquetas"></div>
+
+<header class="barra">
+  <div class="marca"><img src="logo.jpg" alt=""><div><b>VYNTRA</b><small>Inteligencia real para negocios reales.</small></div></div>
+  <a class="wa" id="waTop" target="_blank" rel="noopener">Hablar con VYNTRA</a>
+</header>
+
+<div id="pNegro"></div>
+<div id="pTitulo"><small>Un día en el</small><b>CUARTEL VYNTRA</b></div>
+<div id="pRotulo"><b></b><span></span></div>
+<button id="saltar" type="button">Saltar recorrido</button>
+
+<div class="pista">Da clic en el robot de cada línea para conocerla</div>
+<div class="vistas">
+  <button type="button" data-vista="pasillo" class="on">Las líneas</button>
+  <button type="button" data-vista="todo">Todo</button>
+  <button type="button" data-vista="fachada">Fachada</button>
+  <button type="button" data-vista="recepcion">Recepción</button>
+  <button type="button" data-vista="descanso">Descanso</button>
+  <button type="button" id="otraVez">Ver el recorrido</button>
+</div>
+<div class="nota">Oficina virtual: así se organiza VYNTRA por dentro.</div>
+
+<div class="velo" id="velo"></div>
+<div class="carta" id="carta">
+  <img src="logo.jpg" alt="VYNTRA">
+  <h2>Bienvenido a VYNTRA</h2>
+  <p class="lema">Inteligencia real para negocios reales.</p>
+  <p>Somos una empresa de tecnología e inteligencia artificial de Chihuahua, México. Creamos sistemas y desarrollos a la medida con IA, y los ponemos a trabajar en tu negocio.</p>
+  <p style="margin-top:10px">Este es nuestro Cuartel, una oficina virtual. Recórrelo y da clic en el robot de cada línea.</p>
+  <div class="botones">
+    <button class="btn azul" type="button" id="explorar">Explorar el Cuartel</button>
+    <a class="btn claro" id="waCarta" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+    <button class="btn claro" type="button" id="otraVez2">Ver el recorrido otra vez</button>
+  </div>
+</div>
+
+<aside class="panel" id="panel" aria-hidden="true">
+  <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar">×</button>
+  <div id="panel-c"></div>
+</aside>
+
+<div id="sin3d">
+  <h2 style="font:700 26px Georgia,serif">Cuartel VYNTRA</h2>
+  <p>Tu navegador no puede mostrar la oficina en 3D. Prueba con Chrome, Edge o Safari actualizados, o escríbenos y te contamos.</p>
+  <a class="btn azul" id="waSin" target="_blank" rel="noopener" style="display:inline-block">Hablar por WhatsApp</a>
+</div>
+
+<script>
+(function () {
+  var TEL = '526142726674';
+  var wa = function (txt) { return 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(txt); };
+  var GENERAL = wa('Hola, vi el Cuartel VYNTRA y quiero saber más.');
+  ['waTop', 'waCarta', 'waSin'].forEach(function (id) { document.getElementById(id).href = GENERAL; });
+
+  // Lo que se dice de cada línea: qué es y para quién. Sin montos, sin herramientas, sin prometer resultados.
+  var LINEAS = {
+    'l-ads': { linea: 'Línea', nombre: 'Ads', frase: 'Publicidad digital que se mide.',
+      que: 'Campañas de publicidad en Meta, Google y TikTok, con reportes claros de lo que se invierte y lo que regresa.',
+      para: 'Restaurantes, clínicas, gimnasios, tiendas y negocios de servicio que ya anuncian o quieren empezar.', wa: 'Ads (publicidad digital)' },
+    'l-consultoria': { linea: 'Línea', nombre: 'Consultoría de Procesos', frase: 'Ordenamos tus procesos y los automatizamos.',
+      que: 'Revisamos cómo trabaja tu empresa, ubicamos dónde se pierden tiempo y dinero, y construimos el sistema a la medida que lo resuelve.',
+      para: 'Empresas medianas con varias áreas, sucursales o mucho trabajo repetitivo.', wa: 'Consultoría de Procesos' },
+    'l-campo': { linea: 'Línea', nombre: 'Campo', frase: 'Tu rancho en el celular, aunque no haya señal.',
+      que: 'Rancho Vivo: una app para llevar el ganado, los partos, los gastos y los potreros desde el celular, también donde no hay señal.',
+      para: 'Ganaderos y veterinarios.', wa: 'Campo (Rancho Vivo)' },
+    'l-salud': { linea: 'Línea', nombre: 'VYNTRA Salud', frase: 'La agenda de tu consultorio, sin huecos.',
+      que: 'Una agenda que confirma citas por WhatsApp, ofrece los espacios que se cancelan y le recuerda a cada paciente cuando le toca volver.',
+      para: 'Consultorios, clínicas, dentistas, psicólogos, fisioterapeutas y nutriólogos.', wa: 'VYNTRA Salud' },
+    'l-cursos': { linea: 'Línea', nombre: 'Cursos y Eventos', frase: 'Aprende a usar la IA en tu negocio.',
+      que: 'Cursos, talleres y conferencias para que tu equipo use la inteligencia artificial en su trabajo de todos los días.',
+      para: 'Equipos de trabajo, empresas, cámaras y asociaciones.', wa: 'Cursos y Eventos' },
+    asesor: { linea: 'Tu guía', nombre: 'VYNTRA', frase: 'Inteligencia real para negocios reales.',
+      que: 'Somos una empresa de tecnología e inteligencia artificial. Creamos sistemas y desarrollos a la medida con IA, y los ponemos a trabajar en tu negocio.',
+      para: 'Negocios de México y Estados Unidos que quieren trabajar con datos y menos tareas repetitivas.', wa: '' }
+  };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var panel = document.getElementById('panel'), velo = document.getElementById('velo'), carta = document.getElementById('carta');
+  function cerrarTodo() { panel.classList.remove('on'); carta.classList.remove('on'); velo.classList.remove('on'); panel.setAttribute('aria-hidden', 'true'); }
+  document.getElementById('cerrar').onclick = cerrarTodo; velo.onclick = cerrarTodo;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarTodo(); });
+  window.abrirPanelOficina = function (id) {
+    var L = LINEAS[id]; if (!L) return;
+    var liga = wa(L.wa ? 'Hola, vi el Cuartel VYNTRA y me interesa ' + L.wa + '.' : 'Hola, vi el Cuartel VYNTRA y quiero saber más.');
+    document.getElementById('panel-c').innerHTML = '<div class="linea">' + esc(L.linea) + '</div><h3>' + esc(L.nombre) + '</h3><div class="frase">' + esc(L.frase) + '</div>' +
+      '<h4>Qué es</h4><p>' + esc(L.que) + '</p><h4>Para quién</h4><p>' + esc(L.para) + '</p>' +
+      '<a class="btn azul" target="_blank" rel="noopener" href="' + liga + '">Me interesa: hablar por WhatsApp</a>';
+    carta.classList.remove('on'); panel.classList.add('on'); velo.classList.add('on'); panel.setAttribute('aria-hidden', 'false');
+  };
+  window.cuartelLibre = function () {
+    document.body.classList.add('libre');
+    carta.classList.add('on'); velo.classList.add('on');
+    var b = document.querySelector('[data-vista="pasillo"]'); if (b) b.click();
+  };
+  document.getElementById('saltar').onclick = function () { if (window.cuartelSaltar) window.cuartelSaltar(); };
+  document.getElementById('explorar').onclick = cerrarTodo;
+  function otraVez() { cerrarTodo(); document.body.classList.remove('libre'); if (window.cuartelTour) window.cuartelTour(); }
+  document.getElementById('otraVez').onclick = otraVez; document.getElementById('otraVez2').onclick = otraVez;
+  window.addEventListener('error', function () { if (!window.cuartelSaltar) document.getElementById('sin3d').style.display = 'block'; });
+})();
+</script>
+<script src="oficina.js?v=1"></script>
+</body>
+</html>
