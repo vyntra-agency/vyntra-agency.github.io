@@ -684,6 +684,13 @@ footer a:hover{text-decoration:underline}
   .punto{opacity:1;transition:none}
 }
 </style>
+<!-- Meta Pixel (VYNTRA): mide visitas, clics a WhatsApp y registros. Aviso: vyntraex.com/privacy.html#cookies -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1574371007585225');fbq('track','PageView');
+window.vxLead=function(n){try{fbq('track','Lead',{content_name:n||location.pathname})}catch(e){}};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&/wa\.me|api\.whatsapp\.com/.test(a.href)){try{fbq('track','Contact',{content_name:location.pathname})}catch(x){}}},true);
+</script>
 </head>
 <body>
 <div id="avance"></div><div id="luz"></div>
@@ -1519,7 +1526,7 @@ $$('.js-form').forEach(function(form){
     btn.disabled = true; btn.textContent = 'Guardando…';
     fetch(CONFIG.PORTAL + '/curso/registro', { method: 'POST', body: new URLSearchParams(d) })
       .then(function(r){ return r.json(); })
-      .then(function(r){ if (!r.ok) throw new Error(r.error || 'No pudimos guardar tus datos.'); form.style.display = 'none'; var ok = document.getElementById(form.dataset.ok); ok.classList.add('on'); var sl = ok.querySelector('.profe'); if (sl && window.PROFE){ PROFE.activa(sl.dataset.slot); PROFE.estado(sl.dataset.slot, 'festeja'); } })
+      .then(function(r){ if (!r.ok) throw new Error(r.error || 'No pudimos guardar tus datos.'); form.style.display = 'none'; if (window.vxLead) vxLead(d.get('evento') || 'cursos'); var ok = document.getElementById(form.dataset.ok); ok.classList.add('on'); var sl = ok.querySelector('.profe'); if (sl && window.PROFE){ PROFE.activa(sl.dataset.slot); PROFE.estado(sl.dataset.slot, 'festeja'); } })
       .catch(function(err){
         btn.disabled = false; btn.textContent = txtBtn;
         var t = err && err.message && err.message.indexOf('fetch') === -1 ? err.message : 'No pudimos guardar tus datos.';
